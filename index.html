@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Robust Grounding DINO learns from noisy referring expressions and bounding boxes. Explore the method and benchmark across seven datasets in six specialized domains.">
+  <meta name="theme-color" content="#f5f0e4">
+  <title>RG-DINO · Robust Visual Grounding</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="results.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="#main"><span class="reticle" aria-hidden="true"></span> RG-DINO</a>
+    <nav aria-label="Main navigation">
+      <a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a>
+    </nav>
+    <a class="github" href="https://github.com/ZhuHaoranEIS/RGDINO">GitHub</a>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Visual grounding under label noise</p>
+        <h1 id="title">Robust Visual<br class="wide-break"> Grounding</h1>
+        <p class="subtitle">with Noisy Referring Expressions<br class="wide-break"> and Bounding Boxes</p>
+        <p class="authors">Haoran Zhu, Wen Yang, Chang Xu, Ruixiang Zhang,<br class="wide-break"> Chengfeng Liu, Fang Xu, Gui-Song Xia</p>
+        <p class="affiliations">Wuhan University · EPFL</p>
+        <div class="actions"><a class="button primary" href="paper.pdf">Read the paper <span>PDF</span></a><a class="button" href="appendix.pdf">Appendix <span>PDF</span></a></div>
+      </div>
+      <figure class="hero-plate">
+        <div class="plate-header"><span>Qualitative comparison</span><span>DIOR-RSVG</span></div>
+        <div class="image-pair">
+          <div><img src="baseball-baseline.webp" width="312" height="308" alt="Grounding DINO predicts the lower baseball field."><p>Grounding DINO</p></div>
+          <div><img src="baseball-rgdino.webp" width="312" height="308" alt="RG-DINO localizes the upper baseball field."><p>RG-DINO</p></div>
+        </div>
+        <figcaption><q>A baseball field is on the right of the green baseball field.</q><span>Models trained with 40% mixed label noise · Paper Fig. 10</span></figcaption>
+      </figure>
+    </section>
+
+    <dl class="headline-results wrap" aria-label="Research highlights">
+      <div><dt>7 datasets</dt><dd>Across 6 specialized domains</dd></div>
+      <div><dt>+6.40 <small>pp</small></dt><dd>DIOR-RSVG at 40% mixed noise</dd></div>
+      <div><dt>+2.10 <small>pp</small></dt><dd>RefCOCO+ testA with natural noise</dd></div>
+    </dl>
+
+    <section id="method" class="section wrap">
+      <div class="section-heading"><p class="eyebrow">Method</p><h2>Correct the text.<br>Refine the box.</h2><p>Under noisy supervision, the encoder often still finds relevant regions, while misleading wording and inaccurate boxes can derail the final prediction. RG-DINO uses the model’s own visual and localization predictions to improve both forms of supervision.</p></div>
+      <div class="method-grid">
+        <div class="method-notes">
+          <article><h3>Prior-guided text correction</h3><p>Encoder-selected object candidates supply visual evidence to refine corrupted text representations before decoding.</p></article>
+          <article><h3>Causal verification</h3><p>Training compares intact visual priors with masked priors and the original text, encouraging the corrected representation to use target-related evidence.</p></article>
+          <article><h3>Prior-guided box correction</h3><p>A model prediction guides multiple-instance learning to select and refine proposals around noisy box annotations during training.</p></article>
+        </div>
+        <figure class="print-figure"><a href="rgdino-framework.webp" aria-label="Open the full-size RG-DINO architecture figure"><img src="rgdino-framework.webp" alt="RG-DINO architecture with prior-guided text correction, causal verification and prior-guided box correction." width="1432" height="1079" loading="lazy"></a><figcaption>RG-DINO architecture · Paper Fig. 6</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="benchmark" class="section benchmark-section">
+      <div class="wrap benchmark-grid">
+        <figure class="domain-plate"><img src="benchmark-domains.webp" width="561" height="618" loading="lazy" alt="A montage of the six benchmark domains: satellite, UAV, medical, agriculture, autonomous driving and industry."><figcaption>Six specialized domains · Paper Fig. 1b</figcaption></figure>
+        <div>
+          <p class="eyebrow">Benchmark</p><h2>Four ways labels go wrong.</h2>
+          <p class="benchmark-intro">The study constructs noisy versions of DIOR-RSVG, OPT-RSVG, AerialVG, RefPath, gRef-CW, RefGrasp, and SOREC to evaluate both language and localization errors.</p>
+          <dl class="taxonomy">
+            <div><dt>Visual spatial noise</dt><dd>Bounding boxes shift or change scale.</dd></div>
+            <div><dt>Linguistic attribute noise</dt><dd>Descriptions assign an incorrect visual attribute to the target.</dd></div>
+            <div><dt>Linguistic spatial relation noise</dt><dd>Expressions place the target in the wrong location or relation.</dd></div>
+            <div><dt>Linguistic hallucinated redundancy</dt><dd>Expressions add irrelevant or unsupported details.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section wrap">
+      <div class="section-heading"><p class="eyebrow">Results</p><h2>Across domains,<br>under noise.</h2><p>RG-DINO improves upon the vanilla Grounding DINO baseline on all seven datasets at every noise level shown here. On naturally noisy RefCOCO+ testA, it raises Pr@0.5 from 37.11% to 39.21%.</p></div>
+      <div class="results-panel">
+        <div class="results-header"><h3>Mixed-noise benchmark</h3>
+          <fieldset id="noise-control" hidden><legend>Training annotation noise</legend><label><input type="radio" name="noise" value="0"><span>Clean</span></label><label><input type="radio" name="noise" value="20"><span>20%</span></label><label><input type="radio" name="noise" value="40" checked><span>40%</span></label></fieldset>
+        </div>
+        <table id="scores">
+          <caption id="noise-caption" aria-live="polite">40% mixed label noise · Pr@0.5 (%) · Paper Table IV</caption>
+          <thead><tr><th scope="col">Dataset</th><th scope="col">Grounding DINO</th><th scope="col">RG-DINO</th><th scope="col">Gain (pp)</th></tr></thead>
+          <tbody>
+            <tr data-clean="81.58 83.76" data-noise20="79.44 81.19" data-noise40="71.58 77.98"><th scope="row">DIOR-RSVG</th><td>71.58</td><td>77.98</td><td>+6.40</td></tr>
+            <tr data-clean="76.80 80.86" data-noise20="69.90 74.27" data-noise40="55.39 69.58"><th scope="row">OPT-RSVG</th><td>55.39</td><td>69.58</td><td>+14.19</td></tr>
+            <tr data-clean="50.12 50.85" data-noise20="44.00 47.66" data-noise40="36.94 41.86"><th scope="row">AerialVG</th><td>36.94</td><td>41.86</td><td>+4.92</td></tr>
+            <tr data-clean="85.62 89.12" data-noise20="81.89 86.94" data-noise40="79.43 86.36"><th scope="row">RefPath</th><td>79.43</td><td>86.36</td><td>+6.93</td></tr>
+            <tr data-clean="81.55 83.54" data-noise20="77.89 82.32" data-noise40="73.43 77.73"><th scope="row">gRef-CW</th><td>73.43</td><td>77.73</td><td>+4.30</td></tr>
+            <tr data-clean="90.58 96.85" data-noise20="83.48 95.31" data-noise40="80.33 93.68"><th scope="row">RefGrasp</th><td>80.33</td><td>93.68</td><td>+13.35</td></tr>
+            <tr data-clean="36.61 60.09" data-noise20="33.01 56.96" data-noise40="10.57 41.65"><th scope="row">SOREC</th><td>10.57</td><td>41.65</td><td>+31.08</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="citation" class="section citation-section">
+      <div class="wrap citation-grid">
+        <div><p class="eyebrow">Citation</p><h2>Cite the work.</h2><p>Code and data release is planned.</p><div class="actions"><a class="button" href="paper.pdf">Paper <span>PDF</span></a><a class="button" href="appendix.pdf">Appendix <span>PDF</span></a></div></div>
+        <div class="citation-box"><div class="citation-header"><span>BibTeX</span><button id="copy-citation" type="button" hidden>Copy</button></div><pre id="bibtex">@misc{zhu2026rgdino,
+  title = {Robust Visual Grounding with Noisy Referring
+           Expressions and Bounding Boxes},
+  author = {Zhu, Haoran and Yang, Wen and Xu, Chang and
+            Zhang, Ruixiang and Liu, Chengfeng and Xu, Fang
+            and Xia, Gui-Song},
+  year = {2026},
+  note = {Manuscript}
+}</pre><p id="copy-status" class="sr-only" role="status"></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="wordmark" href="#main"><span class="reticle" aria-hidden="true"></span> RG-DINO</a><a href="https://github.com/ZhuHaoranEIS/RGDINO">GitHub repository</a></footer>
+</body>
+</html>
